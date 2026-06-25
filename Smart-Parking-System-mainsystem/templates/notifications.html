@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Notifications</h2>
+<div class="list-group">
+  {% for note in notifications %}
+    <div class="list-group-item">{{ note }}</div>
+  {% endfor %}
+</div>
+{% endblock %}

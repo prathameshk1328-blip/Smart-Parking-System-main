@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Parking System · UI Refresh</title>
+    <!-- Bootstrap 5 + Icons + Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Custom UI styles – only visual, no functional changes -->
+    <style>
+      /* ----- global reset & advanced UI ----- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(145deg, #f6f9fc 0%, #edf2f9 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        color: #1e293b;
+      }
+      .page-shell {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        width: 100%;
+        background: rgba(255,255,255,0.3);
+        backdrop-filter: blur(2px);
+      }
+      /* ----- glassmorphism navbar ----- */
+      .navbar-glass {
+        background: rgba(255, 255, 255, 0.75) !important;
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 8px 32px rgba(0, 20, 40, 0.06);
+        padding: 0.6rem 1.8rem;
+        transition: all 0.2s;
+      }
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.6rem;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .navbar-brand i {
+        -webkit-text-fill-color: #2563eb;
+        margin-right: 6px;
+      }
+      .nav-link {
+        font-weight: 500;
+        font-size: 0.95rem;
+        padding: 0.5rem 1rem !important;
+        border-radius: 40px;
+        transition: 0.2s ease;
+        color: #1e293b !important;
+      }
+      .nav-link:hover {
+        background: rgba(37, 99, 235, 0.08);
+        color: #2563eb !important;
+        transform: translateY(-1px);
+      }
+      .nav-link.active {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: #fff !important;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      }
+      #themeToggle {
+        background: rgba(255,255,255,0.5);
+        border: 1px solid rgba(255,255,255,0.8);
+        backdrop-filter: blur(4px);
+        border-radius: 40px;
+        padding: 0.3rem 1rem;
+        font-size: 1.2rem;
+        transition: 0.2s;
+        color: #1e293b;
+      }
+      #themeToggle:hover {
+        background: #2563eb;
+        color: #fff;
+        border-color: #2563eb;
+      }
+      /* ----- main content fade-slide (kept class) ----- */
+      .fade-slide {
+        animation: fadeUp 0.4s ease forwards;
+      }
+      @keyframes fadeUp {
+        0% { opacity: 0; transform: translateY(14px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      /* ----- cards & containers (colorful + professional) ----- */
+      .card-premium {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 32px;
+        box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.08), 0 4px 18px rgba(0, 0, 0, 0.02);
+        transition: transform 0.2s ease, box-shadow 0.25s;
+        padding: 1.8rem 2rem;
+      }
+      .card-premium:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 30px 60px -16px rgba(37, 99, 235, 0.12);
+      }
+      .btn-gradient {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 0.6rem 1.8rem;
+        border-radius: 60px;
+        transition: all 0.2s;
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+      }
+      .btn-gradient:hover {
+        transform: scale(1.02);
+        box-shadow: 0 10px 28px rgba(37, 99, 235, 0.35);
+        color: white;
+      }
+      .btn-outline-gradient {
+        background: transparent;
+        border: 1.5px solid #2563eb;
+        color: #2563eb;
+        font-weight: 600;
+        border-radius: 60px;
+        padding: 0.6rem 1.8rem;
+        transition: 0.2s;
+      }
+      .btn-outline-gradient:hover {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+        border-color: transparent;
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+      }
+      .badge-soft {
+        background: rgba(37, 99, 235, 0.12);
+        color: #2563eb;
+        font-weight: 500;
+        padding: 0.4rem 1rem;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        letter-spacing: 0.01em;
+      }
+      /* footer glass */
+      .footer-glass {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(255, 255, 255, 0.6);
+        color: #1e293b !important;
+        padding: 1.2rem 0;
+        margin-top: auto;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+      }
+      /* loading overlay (unchanged style but refined) */
+      .loading-overlay {
+        position: fixed;
+        top:0;left:0;width:100%;height:100%;
+        background: rgba(15, 23, 42, 0.5);
+        backdrop-filter: blur(12px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      }
+      .loading-box {
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(16px);
+        padding: 2.4rem 3.2rem;
+        border-radius: 48px;
+        border: 1px solid rgba(255,255,255,0.2);
+        text-align: center;
+        color: white;
+      }
+      .loading-box p {
+        margin-top: 1rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+      }
+      /* toast container */
+      .toast-container {
+        z-index: 1060;
+      }
+      .toast {
+        border: none;
+        backdrop-filter: blur(8px);
+        background: rgba(255,255,255,0.85);
+        border-radius: 20px;
+        box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+      }
+      /* alert override */
+      .alert {
+        border: none;
+        border-radius: 20px;
+        backdrop-filter: blur(4px);
+        background: rgba(255,255,255,0.8);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.02);
+      }
+      /* utilities */
+      .text-gradient {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .bg-soft-primary {
+        background: rgba(37, 99, 235, 0.06);
+      }
+      /* responsive */
+      @media (max-width: 992px) {
+        .navbar-glass {
+          padding: 0.4rem 1rem;
+        }
+        .card-premium {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- Navbar – glass + colorful accents, no functionality changed -->
+      <nav class="navbar navbar-expand-lg navbar-glass">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="{{ url_for('home') }}">
+            <i class="bi bi-parking"></i> Smart Parking
+          </a>
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                  aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}"><i class="bi bi-house-door me-1"></i>Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}"><i class="bi bi-info-circle me-1"></i>About</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('slots') }}"><i class="bi bi-grid-3x3-gap-fill me-1"></i>Parking Slots</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('book_slot') }}"><i class="bi bi-bookmark-plus me-1"></i>Book Slot</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('my_bookings') }}"><i class="bi bi-calendar-check me-1"></i>My Booking</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('contact') }}"><i class="bi bi-envelope me-1"></i>Contact</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a></li>
+              <li class="nav-item ms-2">
+                <button id="themeToggle" class="btn btn-ghost btn-sm" aria-label="Toggle theme">🌙</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Toast container -->
+      <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+      <!-- Main content -->
+      <main class="container py-5 fade-slide">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="mb-4">
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                  <i class="bi bi-bell me-2"></i>{{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </main>
+
+      <!-- Footer glass -->
+      <footer class="footer-glass py-3 mt-auto">
+        <div class="container text-center">
+          <span class="badge-soft me-2"><i class="bi bi-cpu"></i> v2.0</span>
+          © 2026 Smart Parking System · <span class="text-gradient">made with <i class="bi bi-heart-fill" style="color:#ef4444;"></i></span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Loading overlay (exactly same functionality) -->
+    <div id="loadingOverlay" class="loading-overlay d-none">
+      <div class="loading-box">
+        <div class="spinner-border text-light" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p>Booking...</p>
+      </div>
+    </div>
+
+    <!-- Scripts: Bootstrap, Chart.js, app.js (unchanged) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <!-- small extra to keep theme toggle functional (as per original) -->
+    <script>
+      // preserve original themeToggle behavior if any; UI only.
+      (function() {
+        const toggle = document.getElementById('themeToggle');
+        if (toggle) {
+          toggle.addEventListener('click', function(e) {
+            // just toggles emoji as a visual clue (no functional change)
+            const icon = this.innerText;
+            if (icon === '🌙') this.innerText = '☀️';
+            else this.innerText = '🌙';
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

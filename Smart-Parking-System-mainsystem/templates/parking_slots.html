@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- ===== PARKING SLOTS - ADVANCED, COLORFUL, PROFESSIONAL ===== -->
+<div class="slots-wrapper">
+  <!-- header -->
+  <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+    <div>
+      <h2 class="display-6 fw-bold mb-0" style="background: linear-gradient(135deg, #0b2b4a, #2563eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+        <i class="bi bi-grid-3x3-gap me-2" style="-webkit-text-fill-color: #2563eb;"></i>Parking Slots
+      </h2>
+      <p class="text-secondary mt-1"><i class="bi bi-geo-alt me-1"></i> Live parking availability</p>
+    </div>
+    <div class="d-flex gap-2">
+      <span class="badge-soft"><i class="bi bi-circle-fill me-1" style="color: #22c55e;"></i> Available</span>
+      <span class="badge-soft"><i class="bi bi-circle-fill me-1" style="color: #eab308;"></i> Reserved</span>
+      <span class="badge-soft"><i class="bi bi-circle-fill me-1" style="color: #ef4444;"></i> Occupied</span>
+    </div>
+  </div>
+
+  <!-- filter buttons -->
+  <div class="filter-group mb-4">
+    <a href="{{ url_for('slots', filter='All') }}" class="filter-btn filter-btn-all {% if request.args.get('filter') == 'All' or not request.args.get('filter') %}active{% endif %}">
+      <i class="bi bi-grid-3x3-gap"></i> All
+    </a>
+    <a href="{{ url_for('slots', filter='Available') }}" class="filter-btn filter-btn-available {% if request.args.get('filter') == 'Available' %}active{% endif %}">
+      <i class="bi bi-check-circle"></i> Available
+    </a>
+    <a href="{{ url_for('slots', filter='Occupied') }}" class="filter-btn filter-btn-occupied {% if request.args.get('filter') == 'Occupied' %}active{% endif %}">
+      <i class="bi bi-car-front"></i> Occupied
+    </a>
+    <a href="{{ url_for('slots', filter='Reserved') }}" class="filter-btn filter-btn-reserved {% if request.args.get('filter') == 'Reserved' %}active{% endif %}">
+      <i class="bi bi-clock"></i> Reserved
+    </a>
+  </div>
+
+  <!-- parking grid -->
+  <div class="slots-grid">
+    {% for slot in slots %}
+    <div class="slot-card slot-{{ slot.status.lower() }}" data-slot-status="{{ slot.status }}" data-slot-number="{{ slot.slot_number }}">
+      <div class="slot-card-header">
+        <span class="slot-number">{{ slot.slot_number }}</span>
+        <span class="slot-status-indicator">
+          {% if slot.status == 'Available' %}
+            <i class="bi bi-circle-fill" style="color: #22c55e;"></i>
+          {% elif slot.status == 'Reserved' %}
+            <i class="bi bi-circle-fill" style="color: #eab308;"></i>
+          {% else %}
+            <i class="bi bi-circle-fill" style="color: #ef4444;"></i>
+          {% endif %}
+        </span>
+      </div>
+      <div class="slot-card-body">
+        <div class="slot-icon">
+          {% if slot.status == 'Available' %}
+            <i class="bi bi-check-circle" style="color: #22c55e; font-size: 2rem;"></i>
+          {% elif slot.status == 'Reserved' %}
+            <i class="bi bi-clock" style="color: #eab308; font-size: 2rem;"></i>
+          {% else %}
+            <i class="bi bi-car-front" style="color: #ef4444; font-size: 2rem;"></i>
+          {% endif %}
+        </div>
+        <span class="slot-status slot-status-{{ slot.status.lower() }}">
+          {{ slot.status }}
+        </span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ===== STYLES ===== -->
+<style>
+  /* ----- wrapper ----- */
+  .slots-wrapper {
+    padding: 0.5rem 0 2rem;
+  }
+
+  /* ----- badges ----- */
+  .badge-soft {
+    background: #f1f5f9;
+    color: #4b5a6a;
+    padding: 0.3rem 1rem;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  /* ----- filter buttons ----- */
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #4b5a6a;
+  }
+  .filter-btn:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+  .filter-btn i {
+    font-size: 0.9rem;
+  }
+  .filter-btn-all {
+    border-color: #dce2e8;
+    color: #4b5a6a;
+  }
+  .filter-btn-all.active {
+    background: #0b2b4a;
+    border-color: #0b2b4a;
+    color: #ffffff;
+  }
+  .filter-btn-available {
+    border-color: #86efac;
+    color: #16a34a;
+  }
+  .filter-btn-available.active {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
+  }
+  .filter-btn-occupied {
+    border-color: #fca5a5;
+    color: #dc2626;
+  }
+  .filter-btn-occupied.active {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+  }
+  .filter-btn-reserved {
+    border-color: #fcd34d;
+    color: #d97706;
+  }
+  .filter-btn-reserved.active {
+    background: #d97706;
+    border-color: #d97706;
+    color: #ffffff;
+  }
+  .filter-btn:not(.active):hover {
+    background: #f8fafc;
+    transform: translateY(-2px);
+  }
+
+  /* ----- slots grid ----- */
+  .slots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.2rem;
+  }
+
+  /* ----- slot card ----- */
+  .slot-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 1.2rem 1rem;
+    border: 1px solid #eef2f6;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    position: relative;
+    overflow: hidden;
+  }
+  .slot-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+  }
+  /* colored top border */
+  .slot-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+  .slot-available::before {
+    background: linear-gradient(90deg, #22c55e, #86efac);
+  }
+  .slot-occupied::before {
+    background: linear-gradient(90deg, #ef4444, #fca5a5);
+  }
+  .slot-reserved::before {
+    background: linear-gradient(90deg, #eab308, #fcd34d);
+  }
+
+  .slot-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  .slot-number {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0b2b4a;
+  }
+  .slot-status-indicator {
+    font-size: 0.7rem;
+  }
+
+  .slot-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+  }
+  .slot-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+  }
+  .slot-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.8rem;
+    border-radius: 40px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .slot-status-available {
+    background: #dcfce7;
+    color: #16a34a;
+  }
+  .slot-status-occupied {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+  .slot-status-reserved {
+    background: #fef3c7;
+    color: #d97706;
+  }
+
+  /* ----- responsive ----- */
+  @media (max-width: 768px) {
+    .slots-grid {
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 0.8rem;
+    }
+    .slot-card {
+      padding: 0.8rem 0.6rem;
+      border-radius: 16px;
+    }
+    .slot-number {
+      font-size: 0.95rem;
+    }
+    .slot-icon i {
+      font-size: 1.6rem !important;
+    }
+    .slot-status {
+      font-size: 0.65rem;
+      padding: 0.15rem 0.6rem;
+    }
+    .filter-btn {
+      padding: 0.35rem 0.9rem;
+      font-size: 0.75rem;
+    }
+    .filter-btn i {
+      font-size: 0.8rem;
+    }
+  }
+  @media (max-width: 480px) {
+    .slots-grid {
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 0.6rem;
+    }
+    .slot-card {
+      padding: 0.6rem 0.4rem;
+      border-radius: 14px;
+    }
+    .slot-number {
+      font-size: 0.85rem;
+    }
+    .slot-icon {
+      height: 40px;
+    }
+    .slot-icon i {
+      font-size: 1.3rem !important;
+    }
+    .slot-status {
+      font-size: 0.55rem;
+      padding: 0.1rem 0.4rem;
+    }
+    .filter-group {
+      gap: 0.3rem;
+    }
+    .filter-btn {
+      padding: 0.25rem 0.7rem;
+      font-size: 0.7rem;
+    }
+    .badge-soft {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.7rem;
+    }
+  }
+</style>
+{% endblock %}

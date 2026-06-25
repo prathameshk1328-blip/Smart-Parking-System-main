@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Vehicle Exit</h2>
+<div class="card p-4 shadow-sm mb-4">
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Vehicle Number</label>
+      <input type="text" name="vehicle_number" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-danger">Exit Parking</button>
+  </form>
+</div>
+{% if result %}
+<div class="alert alert-success">
+  Parking Fee ₹{{ result.fee }}<br>
+  Gate Opened
+</div>
+{% endif %}
+{% endblock %}

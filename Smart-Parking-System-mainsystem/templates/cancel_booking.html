@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Cancel Booking</h2>
+<div class="card p-4 shadow-sm">
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Vehicle Number</label>
+      <input type="text" name="vehicle_number" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Slot Number</label>
+      <input type="text" name="slot_number" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Booking Time</label>
+      <input type="text" class="form-control" value="21 Jun 2026 10:00 AM" readonly>
+    </div>
+    <button type="submit" class="btn btn-danger">Cancel Booking</button>
+  </form>
+</div>
+{% endblock %}

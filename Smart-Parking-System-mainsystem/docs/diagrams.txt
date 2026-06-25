@@ -1,0 +1,67 @@
+# Diagram Descriptions
+
+## Use Case Diagram
+Actors:
+- Admin
+- User
+
+Use Cases:
+- Login
+- View Dashboard
+- Book Slot
+- Cancel Booking
+- Vehicle Entry
+- Vehicle Exit
+- View Reports
+
+## Activity Diagram
+Flows:
+- Start
+- Sensor Simulation
+- Publish Data
+- Node-RED Process
+- Update Dashboard
+- User Action (Book/Cancel/Enter/Exit)
+- End
+
+## Sequence Diagram
+Participants:
+- Python Simulator
+- MQTT Broker
+- IBM Watson IoT Platform
+- Node-RED
+- Dashboard
+- User
+
+Messages:
+- sensor data publish
+- data received by Node-RED
+- dashboard update
+- user request submit
+- slot update response
+
+## Class Diagram
+Classes:
+- ParkingSystem
+- Slot
+- Vehicle
+- Booking
+
+Relationships:
+- ParkingSystem manages Slot, Vehicle, Booking
+- Slot has status and last_updated
+- Vehicle has entry_time, exit_time, fee
+- Booking relates vehicle_number and slot_number
+
+## ER Diagram
+Entities:
+- Users(user_id, username, password, role)
+- ParkingSlots(slot_id, slot_number, status, last_updated)
+- Vehicles(vehicle_id, vehicle_number, entry_time, exit_time, slot_number, fee)
+- Bookings(booking_id, vehicle_number, slot_number, booking_time, status)
+- Logs(log_id, action, timestamp)
+
+Relationships:
+- Vehicles reference ParkingSlots by slot_number
+- Bookings reference ParkingSlots by slot_number
+- Logs record actions from Users and system events

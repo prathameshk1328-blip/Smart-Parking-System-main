@@ -1,0 +1,363 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- ===== BOOKING DETAILS - ADVANCED, COLORFUL, PROFESSIONAL ===== -->
+<div class="booking-detail-wrapper">
+  <div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+      <!-- header with gradient accent -->
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="detail-icon-box">
+          <i class="bi bi-receipt-cutoff"></i>
+        </div>
+        <div>
+          <h2 class="display-6 fw-bold mb-0" style="background: linear-gradient(135deg, #1e3a5f, #2563eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Booking Details</h2>
+          <p class="text-secondary mt-1"><i class="bi bi-calendar-check me-1"></i> Reference #{{ booking.id }}</p>
+        </div>
+        <div class="ms-auto">
+          <span class="status-badge status-{{ booking.status.lower() }}">
+            <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem;"></i> {{ booking.status }}
+          </span>
+        </div>
+      </div>
+
+      <!-- main card - glass with gradient border -->
+      <div class="card card-detail">
+        <div class="card-body p-4 p-xl-5">
+          <!-- two column layout: personal | booking -->
+          <div class="row g-4">
+            <!-- PERSONAL INFORMATION -->
+            <div class="col-md-5">
+              <div class="detail-section personal-section">
+                <div class="section-header">
+                  <i class="bi bi-person-badge"></i>
+                  <span>Personal Information</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label"><i class="bi bi-person"></i> Name</span>
+                  <span class="detail-value">{{ booking.user.name }}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label"><i class="bi bi-envelope"></i> Email</span>
+                  <span class="detail-value">{{ booking.user.email }}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label"><i class="bi bi-phone"></i> Mobile</span>
+                  <span class="detail-value">{{ booking.user.mobile }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- BOOKING INFORMATION -->
+            <div class="col-md-7">
+              <div class="detail-section booking-section">
+                <div class="section-header">
+                  <i class="bi bi-calendar-check"></i>
+                  <span>Booking Information</span>
+                </div>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <div class="detail-item compact">
+                      <span class="detail-label"><i class="bi bi-car-front"></i> Vehicle</span>
+                      <span class="detail-value fw-semibold">{{ booking.vehicle_number }}</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="detail-item compact">
+                      <span class="detail-label"><i class="bi bi-grid-3x3-gap"></i> Slot</span>
+                      <span class="detail-value fw-semibold">{{ booking.slot.slot_number }}</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="detail-item compact">
+                      <span class="detail-label"><i class="bi bi-calendar3"></i> Date</span>
+                      <span class="detail-value">{{ booking.booking_date.strftime('%d %b %Y') }}</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="detail-item compact">
+                      <span class="detail-label"><i class="bi bi-clock"></i> Time</span>
+                      <span class="detail-value">{{ booking.booking_time_slot }}</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="detail-item compact">
+                      <span class="detail-label"><i class="bi bi-hourglass-split"></i> Duration</span>
+                      <span class="detail-value">{{ booking.estimated_duration_hours }} hrs</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="detail-item compact highlight-cost">
+                      <span class="detail-label"><i class="bi bi-currency-rupee"></i> Cost</span>
+                      <span class="detail-value cost-amount">₹{{ booking.estimated_cost }}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-item mt-2">
+                  <span class="detail-label"><i class="bi bi-clock-history"></i> Booked On</span>
+                  <span class="detail-value">{{ booking.booking_time.strftime('%d %b %Y at %H:%M') }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- divider with gradient -->
+          <div class="divider-gradient my-4"></div>
+
+          <!-- action buttons -->
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="{{ url_for('my_bookings') }}" class="btn btn-outline-secondary btn-lg">
+              <i class="bi bi-arrow-left me-2"></i> Back to Bookings
+            </a>
+            {% if booking.status == 'Active' %}
+            <form method="post" action="{{ url_for('cancel_booking', booking_id=booking.id) }}" class="d-inline">
+              <button type="submit" class="btn btn-danger btn-lg">
+                <i class="bi bi-x-circle me-2"></i> Cancel Booking
+              </button>
+            </form>
+            {% endif %}
+            <div class="ms-auto">
+              <span class="badge-soft">
+                <i class="bi bi-shield-check me-1"></i> Verified
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STYLES ===== -->
+<style>
+  /* ----- wrapper ----- */
+  .booking-detail-wrapper {
+    padding: 0.5rem 0 2rem;
+  }
+
+  /* ----- icon box ----- */
+  .detail-icon-box {
+    width: 54px;
+    height: 54px;
+    background: linear-gradient(135deg, #1e3a5f, #2563eb);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.2);
+    flex-shrink: 0;
+  }
+
+  /* ----- status badge ----- */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 1.2rem;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    background: #eef4ff;
+    color: #2563eb;
+  }
+  .status-badge.status-active {
+    background: #dcfce7;
+    color: #16a34a;
+  }
+  .status-badge.status-canceled {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+  .status-badge.status-pending {
+    background: #fef3c7;
+    color: #d97706;
+  }
+
+  /* ----- main card - glass with gradient border ----- */
+  .card-detail {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 28px;
+    box-shadow: 0 20px 60px -12px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-detail::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    height: 4px;
+    background: linear-gradient(90deg, #1e3a5f, #2563eb, #60a5fa, #2563eb, #1e3a5f);
+    background-size: 200% 100%;
+    animation: gradientMove 4s ease infinite;
+    border-radius: 28px 28px 0 0;
+  }
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ----- sections ----- */
+  .detail-section {
+    background: rgba(248, 250, 252, 0.6);
+    border-radius: 16px;
+    padding: 1.2rem 1.2rem 0.8rem;
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    height: 100%;
+  }
+  .personal-section {
+    background: rgba(239, 246, 255, 0.4);
+  }
+  .booking-section {
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #4b5a6a;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+  }
+  .section-header i {
+    color: #2563eb;
+    font-size: 1.1rem;
+  }
+
+  /* ----- detail items ----- */
+  .detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.3);
+  }
+  .detail-item:last-child {
+    border-bottom: none;
+  }
+  .detail-item.compact {
+    padding: 0.3rem 0;
+  }
+
+  .detail-label {
+    font-size: 0.8rem;
+    color: #6b7a8a;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .detail-label i {
+    font-size: 0.8rem;
+    color: #8b9aaa;
+  }
+  .detail-value {
+    font-size: 0.95rem;
+    color: #1a2a3a;
+    text-align: right;
+    word-break: break-word;
+  }
+
+  .highlight-cost {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.06), rgba(37, 99, 235, 0.02));
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem !important;
+    border-bottom: none !important;
+    margin-top: 0.2rem;
+  }
+  .cost-amount {
+    font-size: 1.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1e3a5f, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ----- divider ----- */
+  .divider-gradient {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.15), transparent);
+  }
+
+  /* ----- buttons ----- */
+  .btn-outline-secondary {
+    border-radius: 12px;
+    border-color: #dce2e8;
+    color: #1a2a3a;
+    font-weight: 600;
+    padding: 0.6rem 1.6rem;
+    transition: all 0.2s;
+  }
+  .btn-outline-secondary:hover {
+    background: #f1f4f8;
+    border-color: #c5ced6;
+    transform: translateY(-1px);
+  }
+  .btn-danger {
+    border-radius: 12px;
+    background: #dc2626;
+    border: none;
+    font-weight: 600;
+    padding: 0.6rem 1.6rem;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+  }
+  .btn-danger:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.2);
+  }
+  .btn-lg {
+    padding: 0.65rem 1.8rem;
+    font-size: 1rem;
+  }
+
+  .badge-soft {
+    background: #eef4ff;
+    color: #2563eb;
+    padding: 0.3rem 1.2rem;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-block;
+  }
+
+  /* ----- responsive ----- */
+  @media (max-width: 768px) {
+    .card-detail {
+      border-radius: 20px;
+    }
+    .card-detail .card-body {
+      padding: 1.5rem !important;
+    }
+    .detail-section {
+      padding: 1rem 0.8rem 0.6rem;
+    }
+    .detail-value {
+      font-size: 0.9rem;
+    }
+    .detail-icon-box {
+      width: 44px;
+      height: 44px;
+      font-size: 20px;
+    }
+    .btn-lg {
+      padding: 0.5rem 1.2rem;
+      font-size: 0.9rem;
+    }
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,264 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- ===== DASHBOARD - ADVANCED, COLORFUL, PROFESSIONAL ===== -->
+<div class="dashboard-wrapper">
+  <!-- header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <h2 class="display-6 fw-bold mb-0" style="background: linear-gradient(135deg, #0b2b4a, #2563eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+        <i class="bi bi-speedometer2 me-2" style="-webkit-text-fill-color: #2563eb;"></i>Dashboard
+      </h2>
+      <p class="text-secondary mt-1"><i class="bi bi-clock-history me-1"></i> Real-time parking overview</p>
+    </div>
+    <div class="d-none d-md-block">
+      <span class="badge-soft"><i class="bi bi-check-circle-fill me-1"></i> Live</span>
+    </div>
+  </div>
+
+  <!-- stats cards -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-3 col-6">
+      <div class="stats-card stats-card-total">
+        <div class="stats-icon"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+        <div class="stats-content">
+          <span class="stats-label">Total Slots</span>
+          <span class="stats-value count-total">{{ cards.total_slots }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="stats-card stats-card-available">
+        <div class="stats-icon"><i class="bi bi-check-circle"></i></div>
+        <div class="stats-content">
+          <span class="stats-label">Available</span>
+          <span class="stats-value count-available">{{ cards.available }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="stats-card stats-card-occupied">
+        <div class="stats-icon"><i class="bi bi-car-front"></i></div>
+        <div class="stats-content">
+          <span class="stats-label">Occupied</span>
+          <span class="stats-value count-occupied">{{ cards.occupied }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="stats-card stats-card-vehicles">
+        <div class="stats-icon"><i class="bi bi-truck"></i></div>
+        <div class="stats-content">
+          <span class="stats-label">Vehicles Inside</span>
+          <span class="stats-value">{{ cards.vehicles_inside }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- charts row -->
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h5><i class="bi bi-pie-chart-fill me-2" style="color: #2563eb;"></i>Occupied vs Available</h5>
+        </div>
+        <div class="chart-body">
+          <canvas id="utilizationChart" data-available="{{ cards.available }}" data-occupied="{{ cards.occupied }}"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h5><i class="bi bi-bar-chart-fill me-2" style="color: #7c3aed;"></i>Daily Vehicle Entries</h5>
+        </div>
+        <div class="chart-body">
+          <canvas id="entriesChart" data-labels='{{ cards.entry_labels|tojson }}' data-values='{{ cards.entry_values|tojson }}'></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- revenue chart - full width -->
+  <div class="row g-4 mt-2">
+    <div class="col-12">
+      <div class="chart-card chart-card-wide">
+        <div class="chart-header">
+          <h5><i class="bi bi-graph-up-arrow me-2" style="color: #059669;"></i>Revenue & Occupancy Trend</h5>
+        </div>
+        <div class="chart-body">
+          <canvas id="revenueChart" data-labels='{{ cards.revenue_labels|tojson }}' data-values='{{ cards.revenue_values|tojson }}'></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STYLES ===== -->
+<style>
+  /* ----- wrapper ----- */
+  .dashboard-wrapper {
+    padding: 0.5rem 0 2rem;
+  }
+
+  /* ----- badge soft ----- */
+  .badge-soft {
+    background: #dcfce7;
+    color: #16a34a;
+    padding: 0.3rem 1.2rem;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-block;
+  }
+
+  /* ----- stats cards - colorful, professional ----- */
+  .stats-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid #eef2f6;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+    height: 100%;
+  }
+  .stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+  }
+  .stats-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  .stats-card-total .stats-icon {
+    background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  }
+  .stats-card-available .stats-icon {
+    background: linear-gradient(135deg, #059669, #34d399);
+  }
+  .stats-card-occupied .stats-icon {
+    background: linear-gradient(135deg, #dc2626, #f87171);
+  }
+  .stats-card-vehicles .stats-icon {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  }
+
+  .stats-content {
+    flex: 1;
+    min-width: 0;
+  }
+  .stats-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #6b7a8a;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 0.1rem;
+  }
+  .stats-value {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0b2b4a;
+    line-height: 1.2;
+  }
+
+  /* ----- chart cards ----- */
+  .chart-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #eef2f6;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+    overflow: hidden;
+    transition: all 0.25s ease;
+    height: 100%;
+  }
+  .chart-card:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+  }
+  .chart-card-wide {
+    height: auto;
+  }
+  .chart-header {
+    padding: 1.2rem 1.5rem 0.5rem;
+    border-bottom: 1px solid #f0f4f8;
+  }
+  .chart-header h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a2a3a;
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+  .chart-body {
+    padding: 1rem 1.2rem 1.2rem;
+    position: relative;
+    height: 260px;
+  }
+  .chart-card-wide .chart-body {
+    height: 280px;
+  }
+  .chart-body canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* ----- responsive ----- */
+  @media (max-width: 768px) {
+    .stats-card {
+      padding: 0.8rem 1rem;
+      border-radius: 16px;
+    }
+    .stats-icon {
+      width: 38px;
+      height: 38px;
+      font-size: 17px;
+    }
+    .stats-value {
+      font-size: 1.4rem;
+    }
+    .stats-label {
+      font-size: 0.7rem;
+    }
+    .chart-body {
+      height: 200px;
+      padding: 0.8rem 0.8rem 1rem;
+    }
+    .chart-card-wide .chart-body {
+      height: 220px;
+    }
+    .chart-header {
+      padding: 0.8rem 1rem 0.3rem;
+    }
+    .chart-header h5 {
+      font-size: 0.9rem;
+    }
+  }
+  @media (max-width: 480px) {
+    .stats-value {
+      font-size: 1.2rem;
+    }
+    .stats-icon {
+      width: 34px;
+      height: 34px;
+      font-size: 15px;
+    }
+    .stats-card {
+      padding: 0.6rem 0.8rem;
+      gap: 0.6rem;
+    }
+  }
+</style>
+{% endblock %}

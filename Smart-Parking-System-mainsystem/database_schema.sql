@@ -1,0 +1,57 @@
+CREATE DATABASE IF NOT EXISTS smart_parking;
+USE smart_parking;
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  mobile VARCHAR(20) NOT NULL,
+  vehicle_no VARCHAR(20) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'user',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE slots (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  slot_number VARCHAR(10) NOT NULL UNIQUE,
+  status VARCHAR(20) NOT NULL DEFAULT 'Available',
+  last_updated DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE bookings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  slot_id INT NOT NULL,
+  vehicle_number VARCHAR(20) NOT NULL,
+  booking_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+  booking_date DATE NOT NULL,
+  booking_time_slot VARCHAR(10) NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'Active',
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (slot_id) REFERENCES slots(id)
+);
+
+CREATE TABLE vehicles (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  vehicle_number VARCHAR(20) NOT NULL,
+  entry_time DATETIME NOT NULL,
+  exit_time DATETIME,
+  slot_id INT NOT NULL,
+  fee INT,
+  FOREIGN KEY (slot_id) REFERENCES slots(id)
+);
+
+CREATE TABLE contact_messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(120) NOT NULL,
+  message TEXT NOT NULL,
+  submitted_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE logs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  action VARCHAR(255) NOT NULL,
+  timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+);
